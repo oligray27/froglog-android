@@ -1,10 +1,11 @@
 /**
 @author Oli Gray
 Builds FrogLog Dev, which loads this PC's dev server, and installs it on the phone
-@version 1.0
+@version 1.1
 
 Version    Author    Comments
 1.0        CL        Initial version
+1.1        CL        Finds a working Android Studio Java
 */
 
 // Run from android-shell with `npm run dev-app`, or `npm run dev-app -- http://host:port` for another address.
@@ -17,7 +18,10 @@ const PORT = 5173
 const app = path.join(__dirname, '../android/app')
 const dev = path.join(app, 'src/dev')
 const sdk = process.env.ANDROID_HOME || path.join(process.env.LOCALAPPDATA, 'Android/Sdk')
-const env = { ...process.env, ANDROID_HOME: sdk, JAVA_HOME: 'C:/Program Files/Android/Android Studio/jbr' }
+// The first Android Studio Java that's complete (a broken install lacks lib/jvm.cfg)
+const javaHome = ['Android Studio', 'Android Studio1'].map((d) => `C:/Program Files/Android/${d}/jbr`)
+  .find((d) => fs.existsSync(path.join(d, 'lib/jvm.cfg')))
+const env = { ...process.env, ANDROID_HOME: sdk, ...(javaHome && { JAVA_HOME: javaHome }) }
 
 // VirtualBox and WSL adapters are also listed, and the phone can't reach either.
 function lanAddress() {

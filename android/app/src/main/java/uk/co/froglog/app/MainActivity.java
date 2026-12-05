@@ -30,6 +30,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(FrogLogRemotePlugin.class);
         registerPlugin(FrogLogSessionPlugin.class);
         registerPlugin(FrogLogAppsPlugin.class);
+        registerPlugin(FrogLogImagesPlugin.class);
         super.onCreate(savedInstanceState);
         PushChannel.ensure(this);
 
