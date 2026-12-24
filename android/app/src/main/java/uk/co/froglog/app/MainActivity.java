@@ -26,6 +26,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(PageHeightPlugin.class);
+        registerPlugin(PageColorPlugin.class);
         registerPlugin(FrogLogWidgetsPlugin.class);
         registerPlugin(FrogLogRemotePlugin.class);
         registerPlugin(FrogLogSessionPlugin.class);
